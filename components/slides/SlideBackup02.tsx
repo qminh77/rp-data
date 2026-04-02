@@ -29,7 +29,7 @@ WHERE wu.workspace_id = 1 AND wu.is_active = 1;`,
 FROM projects p
 JOIN statuses s ON p.status_id = s.status_id
 LEFT JOIN tasks t ON p.project_id = t.project_id
-GROUP BY p.project_id
+GROUP BY p.project_id, p.project_name, s.status_name
 ORDER BY avg_progress DESC;`,
       mock: [
         { p: "CRM Rebuild", s: "In Progress", t: 15, a: "45.5%" },
@@ -42,7 +42,7 @@ ORDER BY avg_progress DESC;`,
       type: "DATE FUNCTION",
       sql: `SELECT project_name, end_date, DATEDIFF(CURDATE(), end_date) AS days_late
 FROM projects
-WHERE status_id != (SELECT status_id FROM statuses WHERE status_name = 'Done')
+WHERE status_id NOT IN (SELECT status_id FROM statuses WHERE status_name = 'Done')
   AND end_date < CURDATE();`,
       mock: [
         { p: "Server Migration", e: "2026-03-20", l: "13 days" },
@@ -52,7 +52,7 @@ WHERE status_id != (SELECT status_id FROM statuses WHERE status_name = 'Done')
     {
       title: "4. Lịch sử thay đổi Trạng thái Task",
       type: "INNER JOIN (Logs)",
-      sql: `SELECT t.task_name, s1.status_name AS old, s2.status_name AS new, u.username
+      sql: `SELECT t.task_name, s1.status_name AS old_status, s2.status_name AS new_status, u.username
 FROM status_change_logs scl
 JOIN tasks t ON scl.target_id = t.task_id
 JOIN statuses s1 ON scl.old_status_id = s1.status_id

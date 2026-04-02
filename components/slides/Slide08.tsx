@@ -115,9 +115,9 @@ export default function Slide08() {
               <span className="code-comment">-- PM có quyền view+create task</span>{"\n"}
               <span className="code-keyword">SELECT</span> p.permission_code{"\n"}
               <span className="code-keyword">FROM</span> role_permissions rp{"\n"}
-              <span className="code-keyword">JOIN</span> permissions p <span className="code-keyword">ON</span> ...{"\n"}
+              <span className="code-keyword">JOIN</span> permissions p <span className="code-keyword">ON</span> rp.permission_id = p.permission_id{"\n"}
               <span className="code-keyword">WHERE</span> rp.role_id = <span className="code-string">3</span>{"\n"}
-              {"  "}<span className="code-keyword">AND</span> rp.is_allowed = <span className="code-string">1</span>
+              {"  "}<span className="code-keyword">AND</span> rp.is_allowed = <span className="code-string">1</span>;
             </div>
           </div>
         </div>

@@ -75,6 +75,7 @@ export default function Slide15() {
             </p>
             
             <div className="code-block flex-1 mt-2 text-[10px] bg-[#0a0f18]">
+              <span className="code-keyword">DELIMITER //</span>{"\n\n"}
               <span className="code-keyword">CREATE TRIGGER</span> trg_validate_project_status{"\n"}
               <span className="code-keyword">BEFORE INSERT ON</span> projects{"\n"}
               <span className="code-keyword">FOR EACH ROW</span>{"\n"}
@@ -90,7 +91,8 @@ export default function Slide15() {
               {"    "}<span className="code-keyword">SIGNAL SQLSTATE</span> <span className="code-string">'45000'</span>{"\n"}
               {"    "}<span className="code-keyword">SET MESSAGE_TEXT</span> = <span className="code-string">'Trạng thái không hợp lệ'</span>;{"\n"}
               {"  "}<span className="code-keyword">END IF</span>;{"\n"}
-              <span className="text-slate-200">END</span>;
+              <span className="text-slate-200">END //</span>{"\n\n"}
+              <span className="code-keyword">DELIMITER ;</span>
             </div>
 
             <div className="mt-4 p-3 rounded-lg"
